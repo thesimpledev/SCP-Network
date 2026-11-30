@@ -1,9 +1,9 @@
 {
   "Name": "securecontainprotect-network-security-headers",
-  "Comment": "Security headers and CSP for securecontainprotect.network; source is deploy/response-headers-policy.json in thesimpledev/SCP-Network",
+  "Comment": "Source: thesimpledev/SCP-Network deploy/response-headers-policy.json",
   "CorsConfig": {
     "AccessControlAllowCredentials": false,
-    "AccessControlAllowHeaders": { "Quantity": 0, "Items": [] },
+    "AccessControlAllowHeaders": { "Quantity": 1, "Items": ["*"] },
     "AccessControlAllowMethods": { "Quantity": 7, "Items": ["GET", "HEAD", "PUT", "POST", "PATCH", "DELETE", "OPTIONS"] },
     "AccessControlAllowOrigins": { "Quantity": 1, "Items": ["*"] },
     "AccessControlExposeHeaders": { "Quantity": 1, "Items": ["*"] },
