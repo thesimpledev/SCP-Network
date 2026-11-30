@@ -1,0 +1,23 @@
+{
+  "Name": "securecontainprotect-network-security-headers",
+  "Comment": "Security headers and CSP for securecontainprotect.network; source is deploy/response-headers-policy.json in thesimpledev/SCP-Network",
+  "CorsConfig": {
+    "AccessControlAllowCredentials": false,
+    "AccessControlAllowHeaders": { "Quantity": 0, "Items": [] },
+    "AccessControlAllowMethods": { "Quantity": 7, "Items": ["GET", "HEAD", "PUT", "POST", "PATCH", "DELETE", "OPTIONS"] },
+    "AccessControlAllowOrigins": { "Quantity": 1, "Items": ["*"] },
+    "AccessControlExposeHeaders": { "Quantity": 1, "Items": ["*"] },
+    "OriginOverride": false
+  },
+  "SecurityHeadersConfig": {
+    "ContentSecurityPolicy": {
+      "Override": true,
+      "ContentSecurityPolicy": "default-src 'self'; script-src 'self' https://cdn.thesimpledev.com/lib/marked/18.1.1/ https://*.googletagmanager.com; connect-src 'self' https://3enuvpqp3l.execute-api.us-east-2.amazonaws.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'"
+    },
+    "ContentTypeOptions": { "Override": true },
+    "FrameOptions": { "Override": false, "FrameOption": "SAMEORIGIN" },
+    "ReferrerPolicy": { "Override": false, "ReferrerPolicy": "strict-origin-when-cross-origin" },
+    "StrictTransportSecurity": { "Override": false, "AccessControlMaxAgeSec": 31536000 },
+    "XSSProtection": { "Override": false, "Protection": true, "ModeBlock": true }
+  }
+}
