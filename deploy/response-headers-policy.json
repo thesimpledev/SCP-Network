@@ -12,7 +12,7 @@
   "SecurityHeadersConfig": {
     "ContentSecurityPolicy": {
       "Override": true,
-      "ContentSecurityPolicy": "default-src 'self'; script-src 'self' https://cdn.thesimpledev.com/lib/marked/18.1.1/ https://*.googletagmanager.com; connect-src 'self' https://3enuvpqp3l.execute-api.us-east-2.amazonaws.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'"
+      "ContentSecurityPolicy": "default-src 'self'; script-src 'self' https://cdn.thesimpledev.com/lib/marked/18.1.1/ https://*.googletagmanager.com; connect-src 'self' https://cdn.thesimpledev.com/lib/marked/18.1.1/ https://3enuvpqp3l.execute-api.us-east-2.amazonaws.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'"
     },
     "ContentTypeOptions": { "Override": true },
     "FrameOptions": { "Override": false, "FrameOption": "SAMEORIGIN" },
