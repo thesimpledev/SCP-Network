@@ -5,7 +5,7 @@ node_modules/
 .npx/
 
 # Build output
-dist/
+main.wasm
 build/
 
 # AWS Lambda packaged deployment
