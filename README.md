@@ -9,7 +9,7 @@ My kids have always been fascinated by SCPs, so I created this browser-based con
 ## Deployment
 
 - The application is currently set up to run on AWS services: **S3** and **Lambda**.
-- Deployment is made easy using the `deploy.ps1` script on Windows with **PowerShell**.
+- Pushing to `master` deploys through GitHub Actions (`.github/workflows/deploy.yml`): the site is synced to S3 and the Go Lambda in `lambda/` is built for arm64 and deployed.
   
 ## Prerequisites
 
