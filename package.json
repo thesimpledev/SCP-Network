@@ -5,17 +5,8 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "build": "esbuild lambda/src/index.js --bundle --minify --platform=node --target=node22 --format=cjs --outfile=lambda/dist/index.js",
-    "test": "node --test \"lambda/src/**/*.test.js\" \"site/**/*.test.js\""
+    "test": "node --test \"site/**/*.test.js\""
   },
   "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "@aws-sdk/client-secrets-manager": "3.1094.0",
-    "@libsql/client": "0.17.4",
-    "openai": "4.104.0"
-  },
-  "devDependencies": {
-    "esbuild": "0.28.2"
-  }
+  "license": "ISC"
 }
