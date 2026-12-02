@@ -89,7 +89,7 @@ func (l tursoLogger) insert(ctx context.Context, entry logEntry) error {
 	}
 	defer func() { _ = response.Body.Close() }() // nothing useful to do if closing a read body fails
 	if response.StatusCode != http.StatusOK {
-		return fmt.Errorf("Turso returned status %d", response.StatusCode)
+		return fmt.Errorf("turso returned status %d", response.StatusCode)
 	}
 	return checkResults(response.Body)
 }
@@ -113,16 +113,16 @@ func checkResults(body io.Reader) error {
 		return fmt.Errorf("decode Turso response: %w", err)
 	}
 	if len(parsed.Results) == 0 {
-		return errors.New("Turso response has no results")
+		return errors.New("turso response has no results")
 	}
 	first := parsed.Results[0]
 	if first.Type == "ok" {
 		return nil
 	}
 	if first.Error != nil {
-		return fmt.Errorf("Turso statement failed: %s", first.Error.Message)
+		return fmt.Errorf("turso statement failed: %s", first.Error.Message)
 	}
-	return fmt.Errorf("Turso statement result %q", first.Type)
+	return fmt.Errorf("turso statement result %q", first.Type)
 }
 
 func text(value string) hranaValue { return hranaValue{Type: "text", Value: &value} }

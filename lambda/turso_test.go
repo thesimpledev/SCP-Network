@@ -25,15 +25,13 @@ type pipelineBody struct {
 	} `json:"requests"`
 }
 
-func strPtr(s string) *string { return &s }
-
 func sampleEntry() logEntry {
 	return logEntry{
-		SourceIP:         strPtr("192.0.2.1"),
+		SourceIP:         new("192.0.2.1"),
 		UserAgent:        nil,
 		Model:            "gpt-5-mini",
 		TurnCount:        3,
-		UserMessage:      strPtr("what is SCP-173?"),
+		UserMessage:      new("what is SCP-173?"),
 		Reply:            "It is a statue.",
 		ConversationJSON: `[{"type":"user","message":"hi"}]`,
 		Usage:            tokenUsage{PromptTokens: 10, CompletionTokens: 5, TotalTokens: 15},
@@ -67,10 +65,10 @@ func TestLogSendsInsertThroughPipeline(t *testing.T) {
 		t.Errorf("sql %q", stmt.SQL)
 	}
 	want := []pipelineArg{
-		{"text", strPtr("192.0.2.1")}, {"null", nil}, {"text", strPtr("gpt-5-mini")},
-		{"integer", strPtr("3")}, {"text", strPtr("what is SCP-173?")}, {"text", strPtr("It is a statue.")},
-		{"text", strPtr(`[{"type":"user","message":"hi"}]`)},
-		{"integer", strPtr("10")}, {"integer", strPtr("5")}, {"integer", strPtr("15")},
+		{"text", new("192.0.2.1")}, {"null", nil}, {"text", new("gpt-5-mini")},
+		{"integer", new("3")}, {"text", new("what is SCP-173?")}, {"text", new("It is a statue.")},
+		{"text", new(`[{"type":"user","message":"hi"}]`)},
+		{"integer", new("10")}, {"integer", new("5")}, {"integer", new("15")},
 	}
 	if len(stmt.Args) != len(want) {
 		t.Fatalf("%d args, want %d", len(stmt.Args), len(want))

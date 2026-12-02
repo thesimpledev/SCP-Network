@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "created_at": "2026-12-02T04:55:14.942751619Z",
+  "capslock_version": "v0.3.3",
+  "goos": "linux",
+  "goarch": "amd64",
+  "gosum_sha256": "d26f53d679ad9e6e8442e087effdebfd65d19a0bdbd2912edd9fe28408a8fa9b",
+  "capabilities": {
+    "github.com/thesimpledev/SCP-Network/lambda": [
+      "ARBITRARY_EXECUTION",
+      "EXEC",
+      "FILES",
+      "MODIFY_SYSTEM_STATE",
+      "NETWORK",
+      "READ_SYSTEM_STATE",
+      "REFLECT",
+      "SYSTEM_CALLS",
+      "UNANALYZED",
+      "UNSAFE_POINTER"
+    ]
+  }
+}
