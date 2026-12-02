@@ -56,7 +56,7 @@ jobs:
       - name: Sync frontend to S3
         env:
           S3_BUCKET: ${{ secrets.S3_BUCKET }}
-        run: aws s3 sync site/ "s3://$S3_BUCKET" --delete
+        run: aws s3 sync site/ "s3://$S3_BUCKET" --delete --exclude "*.test.js"
 
       - name: Create CloudFront invalidation
         env:
